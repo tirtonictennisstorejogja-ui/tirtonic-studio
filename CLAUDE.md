@@ -34,9 +34,9 @@ Alamat utama: `https://media.tirtonichub.com` → **Firebase Hosting** proyek `t
 - Kategori: sepatu, raket, tas, baju, celana, aksesoris, lainnya (`CATS`, `CATLBL`). Sepatu/baju/celana punya gender ukuran Men/Women/Unisex (`GENDER_CATS`).
 
 ### Jadwal tayang Instagram
-- 4 slot per hari: **09.00 foto, 12.00 video, 15.00 foto, 18.00 video** (`SLOT_TIMES`, `CAP={foto:2,video:2}`).
-- Video slot boleh jenis apa pun. **Pengacak variasi**: `findSlot`/`pickPost` menghindari jenis video yang sama dua kali sehari (boleh geser ≤3 hari), dan `dayPlan(d)` menyusun jam supaya jam yang sama tidak diisi jenis/kategori yang sama seperti 1–2 hari sebelumnya. `timeOf(t)` mengembalikan jam tayang. Jam yang sudah dikunci (`postTime`) tidak diacak.
-- Event: video payday tayang tgl 23 (untuk gajian tgl 25), tanggal kembar (11.11 dst.) tayang H-2. IDCC: 1 slot video per minggu (bawaan Rabu, `settings.idccDay`). Event/IDCC memakai satu slot video hari itu.
+- **3 slot per hari: 09.00 · 15.00 · 18.00, setiap slot boleh foto atau video** (keputusan Zaki 3 Des 2026; jam dipilih dari data November: 15.00 reach tertinggi, 09.00 kedua, 18.00 follow terbanyak). `SLOTS`, `DAY_CAP=3`, `capDay(d)` (kuota bersama foto+video dikurangi event/IDCC yang belum terisi), `dayPlan(d)` → `{slots:[3],extra}`. Sama di Tirtonichub `src/lib/media/schedule.ts` (`SLOTS`, `DAY_CAP`, `SLOT_TIMES` foto=video=SLOTS untuk pemanggil lama). Jadwal lama berjam 12.00 tetap tampil (pilihan jam di Detail kartu menambahkan jam lama itu). Dulu: 4 slot, 09.00/15.00 foto & 12.00/18.00 video (`CAP={foto:2,video:2}`).
+- **Pengacak variasi**: `findSlot`/`pickPost` menghindari jenis video yang sama dua kali sehari (boleh geser ≤3 hari), dan `dayPlan(d)` menyusun jam (semua permutasi slot kosong, `slotKey` = jenis video / kategori foto) supaya jam yang sama tidak diisi jenis/kategori yang sama seperti 1–2 hari sebelumnya. `timeOf(t)` mengembalikan jam tayang. Jam yang sudah dikunci (`postTime`) tidak diacak.
+- Event: video payday tayang tgl 23 (untuk gajian tgl 25), tanggal kembar (11.11 dst.) tayang H-2. IDCC: 1 slot video per minggu (bawaan Rabu, `settings.idccDay`). Event/IDCC memakai satu slot hari itu.
 
 ### Tahap Workflow Hub (status konten)
 `STAGES = Terdata → Diproduksi → Editing → Ready → Tayang`
